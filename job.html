@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>Job Details</header>
+<div id="job-container"></div>
+
+<script>
+async function loadJob(){
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const res = await fetch('/jobs');
+    const jobs = await res.json();
+    const job = jobs.find(j=>j.id==id);
+    const container = document.getElementById('job-container');
+    if(job){
+        container.innerHTML = `
+            <p><strong>Customer:</strong> ${job.customer}</p>
+            <p><strong>Engine:</strong> ${job.engine}</p>
+            <p><strong>Job Type:</strong> ${job.jobType}</p>
+            <p><strong>Work:</strong> ${job.work}</p>
+            <p><strong>Date In:</strong> ${job.dateIn}</p>
+            <p><strong>Status:</strong> ${job.status}</p>
+            <p><strong>Notes:</strong> ${job.notes}</p>
+            <button onclick="changeStatus('Waiting')">Waiting</button>
+            <button onclick="changeStatus('InProgress')">In Progress</button>
+            <button onclick="changeStatus('AwaitingParts')">Awaiting Parts</button>
+            <button onclick="changeStatus('CustomerApproval')">Customer Approval</button>
+            <button onclick="changeStatus('Done')">Done</button>
+        `;
+    }
+}
+
+async function changeStatus(status){
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    await fetch(`/jobs/${id}/update`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({status,status,notes:''})
+    });
+    loadJob();
+}
+
+loadJob();
+</script>
+</body>
+</html>

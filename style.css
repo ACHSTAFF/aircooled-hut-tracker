@@ -1,0 +1,9 @@
+body { font-family: Arial; margin:0; padding:0; }
+header { background:#1E90FF; color:white; padding:10px; text-align:center; font-size:24px; }
+button { padding:10px 20px; margin:5px; border:none; border-radius:5px; cursor:pointer; color:white; }
+.status-Waiting { background:#FFD700; color:black; }
+.status-InProgress { background:#1E90FF; }
+.status-AwaitingParts { background:#FF8C00; }
+.status-CustomerApproval { background:#8A2BE2; }
+.status-Done { background:#32CD32; }
+.job-row { padding:10px; margin:5px; border-radius:5px; cursor:pointer; display:flex; justify-content:space-between; }
